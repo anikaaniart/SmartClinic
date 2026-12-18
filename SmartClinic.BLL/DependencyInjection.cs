@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using SmartClinic.DAL;
+
+namespace SmartClinic.BLL;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddBusinessLayer(
+        this IServiceCollection services,
+        string connectionString)
+    {
+        services.AddDataLayer(connectionString);
+        services.AddAutoMapper(_ => { }, typeof(DependencyInjection).Assembly);
+
+        return services;
+    }
+}

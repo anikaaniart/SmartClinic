@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../SmartClinic.BLL/SmartClinic.BLL.csproj" />
+  <Project Path="../SmartClinic.DAL/SmartClinic.DAL.csproj" />
+  <Project Path="SmartClinic.csproj" />
+</Solution>
