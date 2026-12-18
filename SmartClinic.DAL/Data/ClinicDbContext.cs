@@ -6,7 +6,7 @@ using SmartClinic.DAL.Entities;
 
 namespace SmartClinic.DAL.Data
 {
-    internal class ClinicDbContext : DbContext
+    public class ClinicDbContext : DbContext
     {
         public ClinicDbContext(DbContextOptions<ClinicDbContext> options) : base(options) { }
 

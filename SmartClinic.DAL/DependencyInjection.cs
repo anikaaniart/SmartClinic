@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SmartClinic.DAL.Data;
+using SmartClinic.DAL.Repositories;
 
 namespace SmartClinic.DAL;
 
@@ -14,6 +15,9 @@ public static class DependencyInjection
         string connectionString)
     {
         services.AddDbContext<ClinicDbContext>(options =>  options.UseSqlServer(connectionString));
+
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IPatientRepository, PatientRepository>();
 
         return services;
     }
