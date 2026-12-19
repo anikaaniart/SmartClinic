@@ -13,8 +13,12 @@ namespace SmartClinic.DAL.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Patient> Patients { get; set; }
         public DbSet<Department> Departments { get; set; }
-        public DbSet<Doctor> Doctors { get; set; } 
-        
+        public DbSet<Doctor> Doctors { get; set; }
+
+        public DbSet<Appointment> Appointments { get; set; }
+
+        public DbSet<MedicalRecord> MedicalRecords { get; set; }
+
         protected override void OnModelCreating (ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -37,6 +41,55 @@ namespace SmartClinic.DAL.Data
                 .HasForeignKey(doctor => doctor.DepartmentId).OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Doctor>().Property(doctor => doctor.ConsultationFee).HasPrecision(10, 2);
+
+            modelBuilder.Entity<Appointment>(entity =>
+            {
+                entity.HasKey(appointment => appointment.Id);
+
+                entity.Property(appointment => appointment.Reason)
+                    .HasMaxLength(500)
+                    .IsRequired();
+
+                entity.HasIndex(appointment => new
+                {
+                    appointment.DoctorId,
+                    appointment.AppointmentDate
+                }).IsUnique().HasFilter("[Status] <> 2");
+
+                entity.HasOne(appointment => appointment.Patient)
+                    .WithMany(patient => patient.Appointments)
+                    .HasForeignKey(appointment => appointment.PatientId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(appointment => appointment.Doctor)
+                    .WithMany(doctor => doctor.Appointments)
+                    .HasForeignKey(appointment => appointment.DoctorId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<MedicalRecord>(entity =>
+            {
+                entity.HasKey(record => record.Id);
+
+                entity.HasIndex(record => record.AppointmentId)
+                    .IsUnique();
+
+                entity.Property(record => record.Diagnosis)
+                    .HasMaxLength(300)
+                    .IsRequired();
+
+                entity.Property(record => record.TreatmentNotes)
+                    .HasMaxLength(2000)
+                    .IsRequired();
+
+                entity.Property(record => record.Prescription)
+                    .HasMaxLength(2000);
+
+                entity.HasOne(record => record.Appointment)
+                    .WithOne(appointment => appointment.MedicalRecord)
+                    .HasForeignKey<MedicalRecord>(record => record.AppointmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
         }
     }
 }

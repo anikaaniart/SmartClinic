@@ -54,5 +54,35 @@ public class MappingProfile : Profile
             .ForMember(doctor => doctor.UserId, option => option.Ignore())
             .ForMember(doctor => doctor.User, option => option.Ignore())
             .ForMember(doctor => doctor.Department, option => option.Ignore());
+
+        CreateMap<AppointmentCreateDto, Appointment>()
+            .ForMember(appointment => appointment.Id, option => option.Ignore())
+            .ForMember(appointment => appointment.PatientId, option => option.Ignore())
+            .ForMember(appointment => appointment.Status, option => option.Ignore())
+            .ForMember(appointment => appointment.Patient, option => option.Ignore())
+            .ForMember(appointment => appointment.Doctor, option => option.Ignore());
+
+        CreateMap<Appointment, AppointmentResponseDto>()
+            .ForMember(dto => dto.PatientName,
+                option => option.MapFrom(appointment => appointment.Patient.User.FullName))
+            .ForMember(dto => dto.DoctorName,
+                option => option.MapFrom(appointment => appointment.Doctor.User.FullName))
+            .ForMember(dto => dto.DepartmentName,
+                option => option.MapFrom(appointment => appointment.Doctor.Department.Name));
+
+        CreateMap<MedicalRecordCreateDto, MedicalRecord>()
+            .ForMember(record => record.Id, option => option.Ignore())
+            .ForMember(record => record.CreatedAt, option => option.Ignore())
+            .ForMember(record => record.Appointment, option => option.Ignore());
+
+        CreateMap<MedicalRecord, MedicalRecordResponseDto>()
+            .ForMember(dto => dto.PatientName,
+                option => option.MapFrom(record => record.Appointment.Patient.User.FullName))
+            .ForMember(dto => dto.DoctorName,
+                option => option.MapFrom(record => record.Appointment.Doctor.User.FullName))
+            .ForMember(dto => dto.AppointmentDate,
+                option => option.MapFrom(record => record.Appointment.AppointmentDate));
+
+
     }
 }

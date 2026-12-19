@@ -15,5 +15,7 @@ namespace SmartClinic.DAL.Entities
 
         public User User { get; set; }
         public Department Department { get; set; }
+
+        public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
     }
 }
