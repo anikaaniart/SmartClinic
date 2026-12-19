@@ -5,6 +5,7 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SmartClinic.DAL;
+using SmartClinic.BLL.Services;
 
 namespace SmartClinic.BLL;
 
@@ -16,6 +17,8 @@ public static class DependencyInjection
     {
         services.AddDataLayer(connectionString);
         services.AddAutoMapper(_ => { }, typeof(DependencyInjection).Assembly);
+
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }
