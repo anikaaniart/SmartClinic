@@ -14,6 +14,7 @@ public interface IAuthService
 {
     Task<AuthResponseDto> RegisterPatientAsync(RegisterPatientDto dto);
     Task<AuthResponseDto> LoginAsync(LoginDto dto);
+    Task SeedAdminAsync();
 }
 
 public class AuthService : IAuthService
@@ -102,5 +103,29 @@ public class AuthService : IAuthService
             Role = user.Role.ToString(),
             Token = new JwtSecurityTokenHandler().WriteToken(token)
         };
+    }
+    public async Task SeedAdminAsync()
+    {
+        var email = _configuration["Admin:Email"]?.Trim().ToLowerInvariant();
+        var password = _configuration["Admin:Password"];
+
+        if (string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(password))
+        {
+            return;
+        }
+
+        if (await _users.EmailExistsAsync(email))
+            return;
+
+        var admin = new User
+        {
+            FullName = "Clinic Admin",
+            Email = email,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
+            Role = UserRole.Admin
+        };
+
+        await _users.AddAsync(admin);
     }
 }
