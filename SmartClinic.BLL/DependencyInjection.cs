@@ -30,6 +30,8 @@ public static class DependencyInjection
 
         services.AddScoped<IMedicalRecordService, MedicalRecordService>();
 
+        services.AddScoped<IPrescriptionService, PrescriptionService>();
+
         return services;
     }
 }

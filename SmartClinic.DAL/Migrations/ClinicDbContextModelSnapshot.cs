@@ -189,6 +189,72 @@ namespace SmartClinic.DAL.Migrations
                     b.ToTable("Patients");
                 });
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Prescription", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MedicalRecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MedicalRecordId")
+                        .IsUnique();
+
+                    b.ToTable("Prescriptions");
+                });
+
+            modelBuilder.Entity("SmartClinic.DAL.Entities.PrescriptionItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Dosage")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("DurationDays")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Frequency")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Instructions")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("MedicineName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("PrescriptionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PrescriptionId");
+
+                    b.ToTable("PrescriptionItems");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -286,6 +352,28 @@ namespace SmartClinic.DAL.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Prescription", b =>
+                {
+                    b.HasOne("SmartClinic.DAL.Entities.MedicalRecord", "MedicalRecord")
+                        .WithOne("PrescriptionOrder")
+                        .HasForeignKey("SmartClinic.DAL.Entities.Prescription", "MedicalRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MedicalRecord");
+                });
+
+            modelBuilder.Entity("SmartClinic.DAL.Entities.PrescriptionItem", b =>
+                {
+                    b.HasOne("SmartClinic.DAL.Entities.Prescription", "Prescription")
+                        .WithMany("Items")
+                        .HasForeignKey("PrescriptionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Prescription");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.Appointment", b =>
                 {
                     b.Navigation("MedicalRecord");
@@ -301,9 +389,19 @@ namespace SmartClinic.DAL.Migrations
                     b.Navigation("Appointments");
                 });
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.MedicalRecord", b =>
+                {
+                    b.Navigation("PrescriptionOrder");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.Patient", b =>
                 {
                     b.Navigation("Appointments");
+                });
+
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Prescription", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("SmartClinic.DAL.Entities.User", b =>

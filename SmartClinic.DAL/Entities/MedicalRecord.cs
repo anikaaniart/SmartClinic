@@ -11,4 +11,6 @@ public class MedicalRecord
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public Appointment Appointment { get; set; } = null!;
+
+    public Prescription? PrescriptionOrder { get; set; }
 }

@@ -19,6 +19,9 @@ namespace SmartClinic.DAL.Data
 
         public DbSet<MedicalRecord> MedicalRecords { get; set; }
 
+        public DbSet<Prescription> Prescriptions { get; set; }
+        public DbSet<PrescriptionItem> PrescriptionItems { get; set; }
+
         protected override void OnModelCreating (ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -90,6 +93,49 @@ namespace SmartClinic.DAL.Data
                     .HasForeignKey<MedicalRecord>(record => record.AppointmentId)
                     .OnDelete(DeleteBehavior.Restrict);
             });
+
+            modelBuilder.Entity<Prescription>(entity =>
+            {
+                entity.HasKey(prescription => prescription.Id);
+
+                entity.HasIndex(prescription => prescription.MedicalRecordId)
+                    .IsUnique();
+
+                entity.Property(prescription => prescription.Notes)
+                    .HasMaxLength(1000);
+
+                entity.HasOne(prescription => prescription.MedicalRecord)
+                    .WithOne(record => record.PrescriptionOrder)
+                    .HasForeignKey<Prescription>(prescription => prescription.MedicalRecordId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<PrescriptionItem>(entity =>
+            {
+                entity.HasKey(item => item.Id);
+
+                entity.Property(item => item.MedicineName)
+                    .HasMaxLength(150)
+                    .IsRequired();
+
+                entity.Property(item => item.Dosage)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                entity.Property(item => item.Frequency)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                entity.Property(item => item.Instructions)
+                    .HasMaxLength(500);
+
+                entity.HasOne(item => item.Prescription)
+                    .WithMany(prescription => prescription.Items)
+                    .HasForeignKey(item => item.PrescriptionId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+
         }
     }
 }
