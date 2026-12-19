@@ -83,6 +83,24 @@ public class MappingProfile : Profile
             .ForMember(dto => dto.AppointmentDate,
                 option => option.MapFrom(record => record.Appointment.AppointmentDate));
 
+        CreateMap<PrescriptionItemCreateDto, PrescriptionItem>()
+            .ForMember(item => item.Id, option => option.Ignore())
+            .ForMember(item => item.PrescriptionId, option => option.Ignore())
+            .ForMember(item => item.Prescription, option => option.Ignore());
+        
+        CreateMap<PrescriptionCreateDto, Prescription>()
+            .ForMember(prescription => prescription.Id, option => option.Ignore())
+            .ForMember(prescription => prescription.CreatedAt, option => option.Ignore())
+            .ForMember(prescription => prescription.MedicalRecord, option => option.Ignore());
+
+        CreateMap<Prescription, PrescriptionResponseDto>()
+            .ForMember(dto => dto.PatientName,
+                option => option.MapFrom(prescription =>
+                    prescription.MedicalRecord.Appointment.Patient.User.FullName))
+            .ForMember(dto => dto.DoctorName,
+                option => option.MapFrom(prescription =>
+                    prescription.MedicalRecord.Appointment.Doctor.User.FullName));
+
 
     }
 }

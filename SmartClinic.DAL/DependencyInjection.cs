@@ -27,6 +27,8 @@ public static class DependencyInjection
 
         services.AddScoped<IMedicalRecordRepository, MedicalRecordRepository>();
 
+        services.AddScoped<IPrescriptionRepository, PrescriptionRepository>();
+
         return services;
     }
 }

@@ -9,6 +9,7 @@ public interface IMedicalRecordRepository
     Task AddAsync(MedicalRecord record);
     Task<List<MedicalRecord>> GetForPatientAsync(int patientId);
     Task<List<MedicalRecord>> GetForDoctorAsync(int doctorUserId);
+    Task<MedicalRecord?> FindAsync(int id);
 }
 
 public class MedicalRecordRepository(ClinicDbContext context) : IMedicalRecordRepository
@@ -20,7 +21,8 @@ public class MedicalRecordRepository(ClinicDbContext context) : IMedicalRecordRe
                     .ThenInclude(patient => patient.User)
             .Include(record => record.Appointment)
                 .ThenInclude(appointment => appointment.Doctor)
-                    .ThenInclude(doctor => doctor.User);
+                    .ThenInclude(doctor => doctor.User)
+            .Include(record => record.PrescriptionOrder);
 
     public async Task AddAsync(MedicalRecord record)
     {
@@ -39,4 +41,7 @@ public class MedicalRecordRepository(ClinicDbContext context) : IMedicalRecordRe
             .Where(record => record.Appointment.Doctor.UserId == doctorUserId)
             .OrderByDescending(record => record.CreatedAt)
             .ToListAsync();
+
+    public Task<MedicalRecord?> FindAsync(int id) =>
+        Query().FirstOrDefaultAsync(record => record.Id == id);
 }
