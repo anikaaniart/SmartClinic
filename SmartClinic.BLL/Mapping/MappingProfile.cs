@@ -32,5 +32,27 @@ public class MappingProfile : Profile
         CreateMap<DepartmentCreateDto, Department>();
         CreateMap<DepartmentUpdateDto, Department>();
         CreateMap<Department, DepartmentResponseDto>();
+
+        CreateMap<DoctorCreateDto, User>()
+            .ForMember(user => user.PasswordHash, option => option.Ignore())
+            .ForMember(user => user.Role, option => option.Ignore())
+            .ForMember(user => user.Patient, option => option.Ignore())
+            .ForMember(user => user.Doctor, option => option.Ignore());
+
+        CreateMap<DoctorCreateDto, Doctor>()
+            .ForMember(doctor => doctor.UserId, option => option.Ignore())
+            .ForMember(doctor => doctor.User, option => option.Ignore())
+            .ForMember(doctor => doctor.Department, option => option.Ignore());
+
+        CreateMap<Doctor, DoctorResponseDto>()
+            .ForMember(dto => dto.FullName, option => option.MapFrom(doctor => doctor.User.FullName))
+            .ForMember(dto => dto.Email, option => option.MapFrom(doctor => doctor.User.Email))
+            .ForMember(dto => dto.DepartmentName, option => option.MapFrom(doctor => doctor.Department.Name));
+
+        CreateMap<DoctorUpdateDto, Doctor>()
+            .ForMember(doctor => doctor.Id, option => option.Ignore())
+            .ForMember(doctor => doctor.UserId, option => option.Ignore())
+            .ForMember(doctor => doctor.User, option => option.Ignore())
+            .ForMember(doctor => doctor.Department, option => option.Ignore());
     }
 }

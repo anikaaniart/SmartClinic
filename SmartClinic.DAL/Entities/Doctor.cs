@@ -6,7 +6,7 @@ namespace SmartClinic.DAL.Entities
 {
     public class Doctor
     {
-        public int ID { get; set; }
+        public int Id { get; set; }
         public int UserId { get; set; }
         public int DepartmentId { get; set; }
         public string Specialization {  get; set; }

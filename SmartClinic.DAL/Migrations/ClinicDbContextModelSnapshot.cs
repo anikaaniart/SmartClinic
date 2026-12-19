@@ -50,11 +50,11 @@ namespace SmartClinic.DAL.Migrations
 
             modelBuilder.Entity("SmartClinic.DAL.Entities.Doctor", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("ConsultationFee")
                         .HasPrecision(10, 2)
@@ -73,7 +73,7 @@ namespace SmartClinic.DAL.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    b.HasKey("ID");
+                    b.HasKey("Id");
 
                     b.HasIndex("DepartmentId");
 
