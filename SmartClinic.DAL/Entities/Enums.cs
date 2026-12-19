@@ -10,4 +10,11 @@ namespace SmartClinic.DAL.Entities
         Doctor = 2,
         Patient = 3,
     }
+
+    public enum AppointmentStatus
+    {
+        Booked = 1,
+        Cancelled = 2,
+        Completed = 3
+    }
 }
