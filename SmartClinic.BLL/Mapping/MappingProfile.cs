@@ -28,5 +28,9 @@ public class MappingProfile : Profile
             .ForMember(patient => patient.Id, option => option.Ignore())
             .ForMember(patient => patient.UserId, option => option.Ignore())
             .ForMember(patient => patient.User, option => option.Ignore());
+
+        CreateMap<DepartmentCreateDto, Department>();
+        CreateMap<DepartmentUpdateDto, Department>();
+        CreateMap<Department, DepartmentResponseDto>();
     }
 }

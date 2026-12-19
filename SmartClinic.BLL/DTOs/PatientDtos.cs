@@ -7,8 +7,8 @@ namespace SmartClinic.BLL.DTOs;
 
 public class PatientProfileDto
 {
-    public string FullName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
+    public string FullName { get; set; }
+    public string Email { get; set; }
     public DateOnly? DateOfBirth { get; set; }
     public string? Gender { get; set; }
     public string? PhoneNumber { get; set; }
