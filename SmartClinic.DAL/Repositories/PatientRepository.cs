@@ -16,14 +16,14 @@ public interface IPatientRepository
 
 public class PatientRepository(ClinicDbContext context) : IPatientRepository
 {
-    public Task<Patient?> FindByUserIdAsync(int userId) =>
-        context.Patients.FirstOrDefaultAsync(patient => patient.UserId == userId);
-
     public async Task AddAsync(Patient patient)
     {
         await context.Patients.AddAsync(patient);
         await context.SaveChangesAsync();
     }
+    public Task<Patient?> FindByUserIdAsync(int userId) => context.Patients
+        .Include(patient => patient.User)
+        .FirstOrDefaultAsync(patient => patient.UserId == userId);
 
     public Task SaveChangesAsync() => context.SaveChangesAsync();
 }

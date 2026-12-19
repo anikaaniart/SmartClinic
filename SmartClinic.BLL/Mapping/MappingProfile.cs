@@ -19,5 +19,9 @@ public class MappingProfile : Profile
         CreateMap<RegisterPatientDto, Patient>()
             .ForMember(patient => patient.UserId, option => option.Ignore())
             .ForMember(patient => patient.User, option => option.Ignore());
+
+        CreateMap<Patient, PatientProfileDto>()
+            .ForMember(dto => dto.FullName, option => option.MapFrom(patient => patient.User.FullName))
+            .ForMember(dto => dto.Email, option => option.MapFrom(patient => patient.User.Email));
     }
 }
