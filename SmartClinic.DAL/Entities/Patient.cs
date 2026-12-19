@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SmartClinic.DAL.Entities
+{
+    public class Patient
+    {
+        public int Id { get; set; }
+        public int UserId { get; set; }
+        public DateOnly? DateOfBirth { get; set; }
+        public string? Gender { get; set; }
+        public string? PhoneNumber { get; set; }
+        public string? Address { get; set; }
+
+        public User User { get; set; }
+    }
+}
