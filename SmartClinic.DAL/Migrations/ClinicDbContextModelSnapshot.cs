@@ -22,6 +22,67 @@ namespace SmartClinic.DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Department", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Doctor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ConsultationFee")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Qualification")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Specialization")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Doctors");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.Patient", b =>
                 {
                     b.Property<int>("Id")
@@ -90,6 +151,25 @@ namespace SmartClinic.DAL.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Doctor", b =>
+                {
+                    b.HasOne("SmartClinic.DAL.Entities.Department", "Department")
+                        .WithMany("Doctors")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SmartClinic.DAL.Entities.User", "User")
+                        .WithOne("Doctor")
+                        .HasForeignKey("SmartClinic.DAL.Entities.Doctor", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.Patient", b =>
                 {
                     b.HasOne("SmartClinic.DAL.Entities.User", "User")
@@ -101,8 +181,15 @@ namespace SmartClinic.DAL.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartClinic.DAL.Entities.Department", b =>
+                {
+                    b.Navigation("Doctors");
+                });
+
             modelBuilder.Entity("SmartClinic.DAL.Entities.User", b =>
                 {
+                    b.Navigation("Doctor");
+
                     b.Navigation("Patient");
                 });
 #pragma warning restore 612, 618
